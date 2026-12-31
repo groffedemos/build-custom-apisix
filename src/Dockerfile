@@ -1,2 +1,2 @@
-FROM apache/apisix:3.21.0-debian
+FROM apache/apisix:#{APISIX_VERSION}#-debian
 COPY --chown=root:root --chmod=644 apisix-customplugins/*.lua /opt/custom/apisix/plugins/

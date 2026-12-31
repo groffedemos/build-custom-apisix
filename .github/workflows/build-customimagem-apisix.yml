@@ -8,6 +8,9 @@ on:
 
   workflow_dispatch:
 
+env:
+  APISIX_VERSION: 3.21.0
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -15,10 +18,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Exibir conteudo do Dockerfile antes do replace-tokens
+        run: cat src/Dockerfile
+
+      - name: Substituir token da versão do APISIX
+        uses: cschleiden/replace-tokens@v1
+        with:
+          files: 'src/Dockerfile'
+
+      - name: Exibir conteudo do Dockerfile depois do replace-tokens
+        run: cat src/Dockerfile
+
       - name: Build da imagem customizada do APISIX
         run: |
           cd src
-          docker build -t renatogroffe/apisix-custom:3.21.0 .
+          docker build -t renatogroffe/apisix-custom:${{ env.APISIX_VERSION }}-${{ github.run_number }} .
 
       - name: Exibir imagens no ambiente de Build
         run: docker images
