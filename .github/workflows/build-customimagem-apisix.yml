@@ -17,7 +17,7 @@ jobs:
 
       - name: Build da imagem customizada do APISIX
         run: |
-          cd /src
+          cd src
           docker build -t renatogroffe/apisix-custom:3.21.0 .
 
       - name: Exibir imagens no ambiente de Build
