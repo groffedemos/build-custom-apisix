@@ -32,7 +32,18 @@ jobs:
       - name: Build da imagem customizada do APISIX
         run: |
           cd src
-          docker build -t renatogroffe/apisix-custom:${{ env.APISIX_VERSION }}-${{ github.run_number }} .
+          docker build -t renatogroffe/apisix-custom:latest .
 
       - name: Exibir imagens no ambiente de Build
         run: docker images
+
+      - name: Login no Docker Hub
+        uses: docker/login-action@v3.3.0
+        with:
+          username: renatogroffe
+          password: ${{ secrets.DOCKERHUB_PAT }}
+          
+      - name: Geração de tag com número do Build e Push no Docker Hub
+        run: |
+          docker tag renatogroffe/apisix-custom:latest renatogroffe/apisix-custom:${{ env.APISIX_VERSION }}-${{ github.run_number }}
+          docker push --all-tags renatogroffe/apisix-custom
